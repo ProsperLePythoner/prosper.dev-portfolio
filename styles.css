@@ -1,0 +1,417 @@
+/* Importing relevant tech-vibey, futuristic fonts */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap');
+
+/* Global styles */
+:root {
+    --bg-dark:      #080b12;
+    --bg-surface:   #0d1117;
+    --neon-cyan:    #00f5ff;
+    --neon-purple:  #a855f7;
+    --neon-green:   #39ff14;
+    --text-primary: #e2e8f0;
+    --text-muted:   #64748b;
+    --glass-bg:     rgba(255, 255, 255, 0.04);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --font-display:  'Orbitron', sans-serif;    /* headings */
+    --font-body:     'Space Grotesk', sans-serif; /* body text */
+}
+
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    overflow-x: hidden;     /* prevents horizontal scrollbars from appearing if any element accidentally sticks out past the page width */
+}
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;      /* controls which elements sit on top of others when they overlap */
+
+    padding: 1rem 2rem;
+    border-bottom: 1px solid var(--glass-border);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    background: rgba(8, 11, 18, 0.75);
+    
+    display: flex;
+    flex-direction: row;   /* side by side, not stacked */
+    gap: 5rem;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0;                /* no gap needed when using space-between */
+}
+
+nav a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.1rem;
+    text-transform: uppercase;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: var(--neon-cyan);
+}
+
+main h1 {
+    padding-bottom: 2rem;
+}
+
+main section {
+    padding-bottom: 3rem;
+}
+
+
+
+
+#hero {
+    z-index: 1;         /* sits above the particles */
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    position: relative;
+    overflow: hidden;       /* keeps the particle canvas and glow effects clipped inside the hero boundary */
+
+    /* subtle grid-line background */
+    background-image:
+    linear-gradient(rgba(0,245,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,245,255,0.03) 1px, transparent 1px);
+
+    background-size: 60px 60px;
+}
+
+#particles-bg {
+    position: absolute;
+    inset: 0;        /* shorthand for top/right/bottom/left: 0 */
+    z-index: 0;
+}
+
+.hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 8vw, 6rem); /* fluid — no media queries needed */
+    letter-spacing: 0.05em;
+    text-shadow: 0 0 20px var(--neon-cyan),
+    0 0 60px rgba(0,245,255,0.3);
+
+    /* see about this... */
+    text-transform: uppercase;
+    padding-top: 3rem;
+}
+
+.hero-subtitle {
+    color: var(--neon-cyan);
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    letter-spacing: 0.2rem;
+    /* text-transform: uppercase; really??? */
+}
+
+.cta-button {
+    padding: 0.8rem 2rem;
+
+    border: 1px solid var(--neon-cyan);
+    border-radius: 5px;
+
+    background: transparent;
+    color: var(--neon-cyan);
+
+    font-family: var(--font-display);
+    letter-spacing: 0.1em;
+
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+
+    transition: all 0.3s ease;
+}
+
+.cta-button:hover {
+  background: var(--neon-cyan);
+  color: var(--bg-dark);
+  box-shadow: 0 0 30px rgba(0,245,255,0.5);
+}
+
+
+
+
+.about-list-ul {
+    /* Add some padding here... */
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+/* the glass card wrapping your photo/avatar */
+.about-list-item {
+    list-style: none;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 1rem;
+    backdrop-filter: blur(10px);
+    padding: 2rem;
+    position: relative;
+}
+
+/* glowing corner accent — purely decorative */
+.about-list-item::before {
+    content: '';    /* create this fake (pseudo-) element, but put nothing inside it */
+
+    position: absolute;
+    top: -1px;
+    left: -1px;
+
+    width: 60px;
+    height: 60px;
+
+    border-top: 2px solid var(--neon-cyan);
+    border-left: 2px solid var(--neon-cyan);
+    border-radius: 1rem 0 0 0;
+}
+
+@media (max-width: 768px) {
+  .about-list-ul { grid-template-columns: 1fr; }
+}
+
+
+
+
+.focus-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    padding: 4rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.focus-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 0.75rem;
+    padding: 2rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+/* the animated gradient top-border on hover */
+.focus-card::after {
+    /* Definitely need some DETAILED explanation on this...
+
+    */
+
+
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+.focus-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(0,245,255,0.1);
+}
+
+.focus-card:hover::after { transform: scaleX(1); }
+
+
+
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.project-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 0.75rem;
+    overflow: hidden;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-card:hover {
+    border-color: rgba(0,245,255,0.4);
+    box-shadow:
+        0 0 0 1px rgba(0,245,255,0.1),
+        0 20px 50px rgba(0,245,255,0.08);
+}
+
+/* Make sure to IMPLEMENT this!!! */
+.tech-tag {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;        /* pill shape */
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: rgba(0,245,255,0.08);
+    border: 1px solid rgba(0,245,255,0.2);
+    color: var(--neon-cyan);
+}
+
+
+
+
+#timeline {
+    padding: 1rem 2rem;
+}
+
+.timeline-list {
+    position: relative;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 2rem 0;
+}
+
+/* the vertical glowing line */
+.timeline-list::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        var(--neon-cyan),
+        var(--neon-purple),
+        transparent
+    );
+}
+
+.timeline-item {
+    list-style-type: none;
+    width: 45%;
+    padding: 1.5rem;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 0.75rem;
+    position: relative;
+    margin-bottom: 3rem;
+}
+
+/* alternate left/right */
+.timeline-item:nth-child(odd) { margin-left: 5%; }
+.timeline-item:nth-child(even) { margin-left: 50%; } /* How on earth???? */
+
+/* the dot on the line */
+.timeline-item::before {
+    content: ''; /* ??? */
+    position: absolute;
+
+    width: 10px; height: 10px;
+
+    background: var(--neon-cyan);
+    border-radius: 50%;
+    top: 1.5rem;
+
+    box-shadow: 0 0 10px var(--neon-cyan);
+}
+
+.timeline-item:nth-child(odd)::before  { right: -10%; }
+.timeline-item:nth-child(even)::before { left: -10%; }
+
+
+
+
+#aspirations {
+    padding: 1rem 2rem;
+    margin-bottom: 2.5rem;
+    margin-top: 2rem;
+}
+
+#aspirations div {
+    border-left: 3px solid var(--neon-purple);
+    padding: 1.5rem 2rem;
+    background: var(--glass-bg);
+    border-radius: 0 0.5rem 0.5rem 0;
+    font-size: 1.15rem;
+    line-height: 1.8;
+    color: var(--text-primary);
+    font-style: italic;
+}
+
+#aspirations p {
+    padding-bottom: 1rem;
+}
+
+
+
+
+#lab {
+    padding: 1rem 2rem;
+}
+
+.lab-grid {
+    columns: 3 200px;   /* auto-wraps into as many columns as fit */
+    column-gap: 1.5rem;
+}
+
+.lab-item {
+    list-style-type: none;
+    break-inside: avoid; /* prevents cards splitting across columns */
+    margin-bottom: 1.5rem;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+}
+
+
+
+
+#contact {
+    text-align: center;
+    padding: 8rem 2rem;
+}
+
+.contact-links {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+}
+
+.contact-links li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border: 1px solid var(--glass-border);
+    border-radius: 0.5rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.contact-links li:hover {
+    border-color: var(--neon-cyan);
+    color: var(--neon-cyan);
+    box-shadow: 0 0 20px rgba(0,245,255,0.15);
+}

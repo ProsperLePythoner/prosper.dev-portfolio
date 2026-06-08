@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Syne:wght@400;500;700&display=swap&text=ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789" rel="stylesheet" &text=ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789>
+
+    <!-- ANIMATE.CSS — entrance animations -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+
+    <!-- AOS — scroll reveal animations (lightweight GSAP alternative) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+
+    <link rel="stylesheet" href="styles.css">
+    <title>Prosper.dev</title>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="#hero">Home</a>
+            <a href="#about">About</a>
+            <a href="#focus">Focus</a>
+            <a href="#projects">Projects</a>
+            <a href="#aspirations">Aspirations</a>
+            <a href="#lab">Lab</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Main content goes in here -->
+    <main>
+        <!-- Hero section. First impression -->
+        <section id="hero">
+            <div id="particles-bg"></div>  <!-- particles live here, behind everything -->
+            <h1 class="hero-title">Prosper.dev</h1>
+            <p class="hero-subtitle"><span id="typewriter"></span></p>
+            <button class="cta-button" id="cta-button" onclick="scrollToProjects()")">See My Work</button>
+        </section>
+
+        <!-- Who I am -->
+        <section id="about">
+            <h1>About Me</h1>
+
+            <ul class="about-list-ul">
+                <li class="about-list-item">
+                    <!-- Image goes here -->
+                    <p>
+                        I'm Prosper — a developer and thinker based in Dar es Salaam, 
+                        with a mind that doesn't stay in one lane for long.
+                    </p>
+                </li>
+
+                <li class="about-list-item">
+                    <!-- Image -->
+                    <p>
+                        I got into tech not because it was practical, but because it 
+                        felt like the closest thing to actual magic. The idea that you 
+                        can describe something in text and watch it come alive on a 
+                        screen still hasn't gotten old.
+                    </p>
+                </li>
+
+                <li class="about-list-item">
+                    <!-- Image -->
+                    <p>
+                        I work at the intersection of software and real problems — the 
+                        kind that affect people's daily lives, not just their laptops. 
+                        I'm drawn to projects where the technical challenge and the 
+                        human purpose are equally interesting.
+                    </p>
+                </li>
+
+                <li class="about-list-item">
+                    <!-- Image -->
+                    <p>
+                        Outside of code, I think a lot about systems — how things 
+                        connect, why they break, what it would take to make them better.
+                        That curiosity is what drives most of what I build.
+                    </p>
+                </li>
+            </ul>
+        </section>
+
+        <!-- What I do. My craft -->
+        <section id="focus"> <!-- should probably be focus-container and use ul -->
+            <h1>My Craft</h1>
+
+            <ul class="focus-grid">
+                <li class="focus-card">
+                    <h2>Software development</h2>
+                    <p>
+                        I build functional, purposeful software — from 
+                        small scripts that save hours, to applications 
+                        that solve real problems for real people.
+                    </p>
+                </li>
+
+                <li class="focus-card">
+                    <h2>Data & automation</h2>
+                    <p>
+                        I'm fascinated by what happens when you give 
+                        systems the ability to process, learn, and act 
+                        on information without being told twice.
+                    </p>
+                </li>
+
+                <li class="focus-card">
+                    <h2>Continuous learning</h2>
+                    <p>
+                        I treat skills like tools — always adding to 
+                        the kit. Currently deep in: AI integration, 
+                        systems design, and building things that scale.
+                    </p>
+                </li>
+            </ul>
+        </section>
+
+        <!-- What I've built/done -->
+        <section id="projects">
+            <h1>Projects</h1>
+
+            <ul class="projects-grid">
+                <li class="project-card">
+                    <h2>Unnamed, but real</h2>
+                    <p>
+                        Built this to solve a problem I kept running into 
+                        personally. Ended up being the project I learned 
+                        the most from — mostly by breaking it repeatedly.
+                    </p>
+                </li>
+
+                <li class="project-card">
+                    <h2>Whatever yours is called</h2>
+                    <p>
+                        A weekend experiment that grew into something 
+                        worth finishing. It does one thing, and it does 
+                        it well.
+                    </p>
+                </li>
+
+                <li class="project-card"> <!-- The honest one -->
+                    <h2>First real project</h2>
+                    <p>
+                        My first serious attempt at building something 
+                        from scratch. Messy in places, proud of it anyway. 
+                        This is where I stopped following tutorials and 
+                        started making decisions.
+                    </p>
+                </li>
+
+                <!-- Add in some more projects..... -->
+            </ul>
+        </section>
+
+        <!-- Timeline... build on this sometime -->
+        <section id="timeline" class="timeline">
+            <h1>Timeline</h1>
+
+            <ul class="timeline-list">
+                <li class="timeline-item">
+                    <h2>The beginning</h2>
+                    <p>
+                        Wrote my first line of code. Didn't fully 
+                        understand it. Ran it anyway.
+                    </p>
+                </li>
+
+                <li class="timeline-item">
+                    <h2>The shift</h2>
+                    <p>
+                        Stopped copying code from tutorials and started 
+                        actually reading error messages. Took longer than 
+                        I'd like to admit.
+                    </p>
+                </li>
+
+                <li class="timeline-item">
+                    <h2>First real build</h2>
+                    <p>
+                        Built something that solved an actual problem — 
+                        not a to-do app, not a tutorial project. Something 
+                        with a purpose. That's when it clicked.
+                    </p>
+                </li>
+
+                <li class="timeline-item">
+                    <h2>Now</h2>
+                    <p>
+                        Currently: building, breaking, rebuilding. 
+                        Learning to be comfortable not knowing everything 
+                        before I start.
+                    </p>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Aspirations -->
+        <section id="aspirations">
+            <h1>Aspirations</h1>
+
+            <div class="aspirations-quote-container">
+                <p>
+                    I want to build things that matter in contexts 
+                    that are often overlooked — software that works 
+                    for people in places where most developers 
+                    aren't looking.
+                </p>
+                <p>
+                    Long term, I'm drawn toward the space where 
+                    artificial intelligence meets everyday decision-making.
+                     Not AI as a buzzword, but as a genuine 
+                    tool for solving problems that used to feel 
+                    unsolvable.
+                </p>
+                <p>
+                    I don't have a five-year plan. I have a 
+                    direction — and I've learned that's more 
+                    useful anyway.
+                </p>
+            </div>
+        </section>
+
+        <!-- Lab: Side interests -->
+        <section id="lab" class="lab-container">
+            <h1>Experiments / Lab</h1>
+
+            <ul class="lab-grid" role="list">
+                <li class="lab-item" role="listitem">
+                    <p>
+                        <span class="lab-item-description">Currently reading about:</span> large language models 
+                        and how they reason. Or fail to.
+                    </p>
+                </li>
+
+                <li class="lab-item" role="listitem">
+                    <p>
+                        <span class="lab-item-description">Experiment in progress: </span>automating something 
+                        I do manually every week. Not because I have to — 
+                        because I want to know if I can.
+                    </p>
+                </li>
+
+                <li class="lab-item" role="listitem">
+                    <p>
+                        <span class="lab-item-description">Rabbit hole I fell into recently: </span>how music 
+                        and mathematics are more or less the same 
+                        conversation in different languages.
+                    </p>
+                </li>
+
+                <li class="lab-item" role="listitem">
+                    <p>
+                        <span class="lab-item-description">Thing I built that went nowhere but taught me everything: </span>[ honest answer goes here ]
+                    </p>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact">
+            <h1>Let's build something worth building</h1>
+            <p>
+                I'm open to conversations about projects, 
+                collaborations, or just an interesting problem 
+                you haven't figured out yet. No pitch needed — 
+                just reach out.
+            </p>
+
+            <!-- Links: Gmail, GitHub, Instagram -->
+            <ul class="contact-links" role="list">
+                <!-- Figure out a neat way to embed repective svg icons for links -->
+
+                <li role="listitem">
+                    <i data-lucide="mail"></i>
+                    <a href="mailto:prosperlukamaja@gmail.com">Gmail</a>
+                </li>
+                <li role="listitem">
+                    <i data-lucide="github"></i>
+                    <a href="https://github.com/ProsperLePythoner" target="_blank">GitHub</a>
+                </li>
+                <li role="listitem">
+                    <i data-lucide="instagram"></i>
+                    <a href="https://instagram.com/prosper_l.m" target="_blank">Instagram</a>
+                </li>
+            </ul>
+        </section>
+    </main>
+
+    <footer></footer>
+
+    <!-- 1.Load all CDN libraries first -->
+    <!-- LUCIDE — icons -->
+    <script defer src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+    <!-- TYPED.JS — typewriter effect -->
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.1.0/typed.umd.js"></script>
+
+    <!-- TSPARTICLES — particle network background -->
+    <script defer src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js"></script>
+
+    <!-- GSAP — animation (alternative/complement to Motion) -->
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <!-- AOS — scroll reveal animations (lightweight GSAP alternative) -->
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+
+    <!-- 2.MY script loads last — uses everything above -->
+    <script defer src="main.js"></script>
+</body>
+</html>
