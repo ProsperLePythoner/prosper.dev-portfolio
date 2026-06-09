@@ -4,6 +4,9 @@ document.addEventListener('DOMContentLoaded', () => {
   // --- TYPED.JS ---
   new Typed('#typewriter', {
     strings: [
+      "Hello",
+      "Habari",
+      "Bonjour",
       "Builder of things that think.",
       "Turning ideas into working code.",
       "Always learning. Never stopping.",
@@ -11,6 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
     typeSpeed: 60,
     backSpeed: 30,
     loop: true,
+    cursorChar: '_',
   });
 
   // --- AOS (scroll animations) ---
@@ -37,9 +41,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
 });
 
-/*
 
 // Include functionality to scroll to 'projects' once the cta-button is clicked
-document.addEventListener() // ???
+function scrollToProjects() {
+  const projectsSection = document.getElementById('projects');
 
-*/
+  if (projectsSection) {
+    projectsSection.scrollIntoView({ behavior: 'smooth' });
+  }
+}
