@@ -4,9 +4,10 @@ document.addEventListener('DOMContentLoaded', () => {
   // --- TYPED.JS ---
   new Typed('#typewriter', {
     strings: [
-      "Hello",
-      "Habari",
-      "Bonjour",
+      "Hello.",
+      "Habari.",
+      "Bonjour.",
+      "I'm Prosper",
       "Builder of things that think.",
       "Turning ideas into working code.",
       "Always learning. Never stopping.",
