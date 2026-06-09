@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
       "Hello.",
       "Habari.",
       "Bonjour.",
-      "I'm Prosper",
+      "I'm Prosper.",
       "Builder of things that think.",
       "Turning ideas into working code.",
       "Always learning. Never stopping.",
